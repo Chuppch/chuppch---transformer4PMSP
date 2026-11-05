@@ -1,0 +1,18 @@
+# macOS and Python caches
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Generated training output
+TrainingResult*/
+*.log
+*.pt
+*.pth
+*.ckpt
+
+# Local validation instances
+Validation/pmsp_instances/
