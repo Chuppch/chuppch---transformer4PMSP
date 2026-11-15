@@ -1,4 +1,5 @@
 import os
+import copy
 import numpy as np
 import torch as T
 import torch.nn as nn
@@ -9,6 +10,7 @@ from torch.nn.utils import clip_grad_norm_
 from config import experi_dir
 import random
 import config
+from family_relations import FamilyStateEncoder
 
 from math import sqrt
 
@@ -50,7 +52,9 @@ class PPOMemory:
         np.random.shuffle(indices)
         batches = [indices[i: i + self.batch_size] for i in batch_start]
 
-        return np.array(self.states), \
+        states = np.empty(len(self.states), dtype=object)
+        states[:] = self.states
+        return states, \
             np.array(self.actions), \
             np.array(self.probs), \
             np.array(self.vals), \
@@ -59,7 +63,7 @@ class PPOMemory:
             batches
 
     def store_memory(self, state, action, probs, vals, reward, done):
-        self.states.append(state)
+        self.states.append(copy.deepcopy(state))
         self.actions.append(action)
         self.probs.append(probs)
         self.vals.append(vals)
@@ -128,7 +132,7 @@ class SelfAttention(nn.Module):
             nn.Linear(embed_size, embed_size),
         )
 
-        // todo -> chuppch 这部分为 FFN 前馈神经网络层，后续考虑将 MoE 加入的话，需要在这部分进行替换 
+        # Position-wise feed-forward block.
         self.feed_forward = nn.Sequential(
             nn.Linear(embed_size, 2 * embed_size),
             nn.ReLU(),
@@ -139,8 +143,10 @@ class SelfAttention(nn.Module):
         self.norm2 = nn.LayerNorm(embed_size)
 
         self.scale_fkt = 1 / sqrt(embed_size)
+        if config.use_family_relations:
+            self.family_bias = nn.Parameter(T.full((num_heads,), 0.1))
 
-    def forward(self, state_emb):
+    def forward(self, state_emb, valid=None, same_family=None):
         # get the number of trianing examples
         n = state_emb.shape[0]  # number of samples
         dim = state_emb.shape[1]  # dimension of q, k, v
@@ -162,6 +168,10 @@ class SelfAttention(nn.Module):
             energy = energy.masked_fill(self.mask, float("-1e20"))
 
         attention_alpha = energy * self.scale_fkt
+        if same_family is not None:
+            attention_alpha = attention_alpha + self.family_bias[None, :, None, None] * same_family[:, None]
+        if valid is not None:
+            attention_alpha = attention_alpha.masked_fill(~valid[:, None, None, :], float('-inf'))
         attention_a = T.softmax(attention_alpha, dim=3)
 
         # attention times values
@@ -172,6 +182,8 @@ class SelfAttention(nn.Module):
         x = self.norm1(attention + queries)
         forward = self.feed_forward(x)
         out = self.norm2(x + forward)
+        if valid is not None:
+            out = out * valid[..., None]
         return out, attention_a
 
 
@@ -181,6 +193,10 @@ class ActorNetwork(nn.Module):
                  chkpt_dir=os.path.join(experi_dir(), 'param')):
         super(ActorNetwork, self).__init__()
         self.checkpoint_file = os.path.join(chkpt_dir, 'actor_torch_ppo.pt')
+
+        self.state_encoder = FamilyStateEncoder(input_size) if config.use_family_relations else None
+        if self.state_encoder is not None:
+            input_size = self.state_encoder.output_dim
 
         # self.emb = SharedNetwork(input_size, dim_k)
 
@@ -204,10 +220,15 @@ class ActorNetwork(nn.Module):
 
     def forward(self, state):
         # x = self.emb(state)
-        x, self.attn_weights_1 = self.attention(state)
-        x, self.attn_weights_2 = self.attention_2(x)
+        valid = action_mask = same_family = None
+        if self.state_encoder is not None:
+            state, valid, action_mask, same_family = self.state_encoder(state)
+        x, self.attn_weights_1 = self.attention(state, valid, same_family)
+        x, self.attn_weights_2 = self.attention_2(x, valid, same_family)
         # x = self.attention_3(x)
         prio = self.fc_out(x)
+        if action_mask is not None:
+            return Categorical(logits=prio.squeeze(-1).masked_fill(~action_mask, float('-inf')))
         dist = T.squeeze(prio)  # squeeze from 3-dim to 1-dim
         # if the shape is (1, 1, 1), matrix will be squeezed to 0 dim
         if dist.dim() == 0:
@@ -239,6 +260,10 @@ class CriticNetwork(nn.Module):
 
         self.checkpoint_file = os.path.join(chkpt_dir, 'critic_torch_ppo.pt')
 
+        self.state_encoder = FamilyStateEncoder(input_size) if config.use_family_relations else None
+        if self.state_encoder is not None:
+            input_size = self.state_encoder.output_dim
+
         # self.emb = SharedNetwork(input_size, dim_k)
 
         self.attention = SelfAttention(input_size, dim_k, num_heads)
@@ -264,8 +289,11 @@ class CriticNetwork(nn.Module):
     def forward(self, state):
         # x = self.emb(state)
 
-        x, self.attn_weights_1 = self.attention(state)
-        x, self.attn_weights_2 = self.attention_2(x)
+        valid = same_family = None
+        if self.state_encoder is not None:
+            state, valid, _, same_family = self.state_encoder(state)
+        x, self.attn_weights_1 = self.attention(state, valid, same_family)
+        x, self.attn_weights_2 = self.attention_2(x, valid, same_family)
         # x = self.attention_3(x)
 
         # x = self.mlp(state)
@@ -328,9 +356,13 @@ class Agent:
         self.critic.load_checkpoint()
         # self.emb.load_checkpoint()
 
+    @T.no_grad()
     def choose_action(self, observation):
-        state_ary = np.array([observation])
-        state = T.tensor(state_ary, dtype=T.float).to(self.actor.device)
+        if isinstance(observation, dict):
+            state = observation
+        else:
+            state_ary = np.array([observation])
+            state = T.tensor(state_ary, dtype=T.float).to(self.actor.device)
         # state = self.emb(state)
 
         dist = self.actor(state)  # get the priority of each job
@@ -372,10 +404,13 @@ class Agent:
                 # convert np into tensor
                 action_batch = T.tensor(action_arr[batch]).to(self.actor.device)
                 old_prob_batch = T.tensor(old_prob_arr[batch]).to(self.actor.device)
-                state_batch = []
-                for state in state_arr[batch]:
-                    state_batch.append(T.tensor(state, dtype=T.float, requires_grad=True).to(self.actor.device))
-                state_pad = pad_sequence(state_batch, batch_first=True).to(self.actor.device)
+                if isinstance(state_arr[batch[0]], dict):
+                    state_pad = list(state_arr[batch])
+                else:
+                    state_batch = []
+                    for state in state_arr[batch]:
+                        state_batch.append(T.tensor(state, dtype=T.float, requires_grad=True).to(self.actor.device))
+                    state_pad = pad_sequence(state_batch, batch_first=True).to(self.actor.device)
 
                 dist_batch = self.actor(state_pad)
 

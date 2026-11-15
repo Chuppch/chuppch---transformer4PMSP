@@ -147,6 +147,6 @@ np.savetxt(os.path.join(datas_dir, 'tardiness.txt'), tardiness_list)
 np.savetxt(os.path.join(datas_dir, 'reward.txt'), score_history)
 
 print(late_list[:-10])
-print("average number of tardy jobs", late_list[-10].mean())
+print("average number of tardy jobs", late_list[-10:].mean())
 print(tardiness_list[:-10])
-print("average total tardiness", tardiness_list[:-10].mean())
+print("average total tardiness", tardiness_list[-10:].mean())

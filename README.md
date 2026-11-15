@@ -1,5 +1,8 @@
 # Transformer4PMSP
 
+本分支的最小工件族关系编码实现见 [FAMILY_GENERALIZATION.md](FAMILY_GENERALIZATION.md)。
+保留原训练入口与 Salabim 环境；功能验证：`python -m unittest discover -s tests -v`。
+
 ## Description
 
 This repository contains the code for the paper "[A transformer-based deep reinforcement learning approach for

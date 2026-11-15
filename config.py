@@ -21,6 +21,11 @@ N = num_init_job + num_batch * num_job_in_batch
 max_job_family = 8
 num_job_family = 8
 
+# Relation mode removes fixed family slots; keep the original mode for comparison.
+use_family_relations = True
+relation_dim = 16
+relation_hidden = 32
+
 # changing jobs need setup time
 setup_time = 10
 
@@ -42,7 +47,7 @@ d_min = (1 - r - R / 2) * MP + setup_time
 d_max = (1 - r + R / 2) * MP + setup_time
 
 """RL Config"""
-input_size = 3 + num_machine_family + 2 * max_job_family
+input_size = 3 + num_machine_family + (0 if use_family_relations else 2 * max_job_family)
 just_in_time_reward = 0
 just_in_time_threshold = 1
 

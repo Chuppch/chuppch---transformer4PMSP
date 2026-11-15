@@ -34,7 +34,10 @@ class MachHigh(sim.Component):
             while len(self.wait_line) == 0:
                 yield self.passivate()
             self.job = self.wait_line.pop()
-            if self.lst_job == self.job.label:
+            if hasattr(self.job, 'scheduled_setup'):
+                yield self.hold(max(0, self.job.scheduled_start - self.env.now()))
+                yield self.hold(self.job.prc_time * cfg.high_spd_fkt + self.job.scheduled_setup)
+            elif self.lst_job == self.job.label:
                 yield self.hold(self.job.prc_time * cfg.high_spd_fkt)
             else:
                 yield self.hold(self.job.prc_time * cfg.high_spd_fkt + cfg.setup_time)
@@ -55,7 +58,10 @@ class MachLow(sim.Component):
             while len(self.wait_line) == 0:
                 yield self.passivate()
             self.job = self.wait_line.pop()
-            if self.lst_job == self.job.label:
+            if hasattr(self.job, 'scheduled_setup'):
+                yield self.hold(max(0, self.job.scheduled_start - self.env.now()))
+                yield self.hold(self.job.prc_time + self.job.scheduled_setup)
+            elif self.lst_job == self.job.label:
                 yield self.hold(self.job.prc_time)
             else:
                 yield self.hold(self.job.prc_time + cfg.setup_time)
