@@ -10,10 +10,19 @@ class RelationMessageLayer(nn.Module):
         super().__init__()
         self.message = nn.Sequential(nn.Linear(2 * hidden_dim + 2, hidden_dim), nn.ReLU(),
                                      nn.Linear(hidden_dim, hidden_dim))
-        self.update = nn.Sequential(nn.Linear(2 * hidden_dim, hidden_dim), nn.ReLU())
+        self.update = nn.Sequential(nn.Linear(3 * hidden_dim, hidden_dim), nn.ReLU())
         self.norm = nn.LayerNorm(hidden_dim)
 
-    def forward(self, h, setup):
+    def _load_from_state_dict(self, state_dict, prefix, *args):
+        key = prefix + "update.0.weight"
+        weight = state_dict.get(key)
+        hidden_dim = self.update[0].out_features
+        if weight is not None and weight.shape == (hidden_dim, 2 * hidden_dim):
+            # Keep the previous update for checkpoints trained without the Query path.
+            state_dict[key] = nn.functional.pad(weight, (0, hidden_dim))
+        super()._load_from_state_dict(state_dict, prefix, *args)
+
+    def forward(self, h, setup, current_family=-1):
         n, width = h.shape
         target = h[:, None, :].expand(n, n, width)
         source = h[None, :, :].expand(n, n, width)
@@ -21,7 +30,11 @@ class RelationMessageLayer(nn.Module):
         messages = self.message(torch.cat((target, source, edges), dim=-1))
         mask = ~torch.eye(n, dtype=torch.bool, device=h.device)
         pooled = (messages * mask[..., None]).sum(dim=1) / max(n - 1, 1)
-        return self.norm(h + self.update(torch.cat((h, pooled), dim=-1)))
+        # Preserve the current family's message independently of the neighbor mean.
+        query_message = (
+            messages[:, current_family, :] if current_family >= 0 else torch.zeros_like(h)
+        )
+        return self.norm(h + self.update(torch.cat((h, pooled, query_message), dim=-1)))
 
 
 class FamilyRelationEncoder(nn.Module):
@@ -60,7 +73,7 @@ class FamilyRelationEncoder(nn.Module):
         features = torch.cat((query[:, None], stats(setup), stats(setup.T)), dim=-1)
         h = self.input_mlp(features)
         for layer in self.layers:
-            h = layer(h, setup)
+            h = layer(h, setup, current_family)
         embeddings = self.output_mlp(h)
         if family is None:
             return embeddings
