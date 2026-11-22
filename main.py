@@ -14,11 +14,32 @@ import random
 import os
 import inspect
 
+
+def generate_l2_setup_matrix(num_families, rng, beta=0.5):
+    groups = np.array_split(rng.permutation(num_families), 4)
+    group_of = np.empty(num_families, dtype=int)
+    for group_id, families in enumerate(groups):
+        group_of[families] = group_id
+
+    same_group = group_of[:, None] == group_of[None, :]
+    base_cost = np.where(same_group, beta, 1.0)
+    setup_matrix = base_cost * rng.uniform(0.9, 1.1, size=base_cost.shape)
+    np.fill_diagonal(setup_matrix, 0.0)
+
+    # With only one family, there are no cross-family costs to normalize.
+    if num_families > 1:
+        different_family = ~np.eye(num_families, dtype=bool)
+        setup_matrix *= 10.0 / setup_matrix[different_family].mean()
+
+    return setup_matrix
+
+
 np.random.seed(1337)
 random.seed(1337)
 sim.random.seed(1337)
 
-env = EnvPMSP(init_jobs=jobs, new_jobs=new_jobs, machs=machs)
+setup_matrix = generate_l2_setup_matrix(cfg.num_job_family, np.random.default_rng(1337))
+env = EnvPMSP(init_jobs=jobs, new_jobs=new_jobs, machs=machs, setup_matrix=setup_matrix)
 
 experiment_dir = experi_dir()
 figs_dir = os.path.join(experiment_dir, 'figs')
