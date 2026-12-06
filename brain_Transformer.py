@@ -106,7 +106,8 @@ class SharedNetwork(nn.Module):
 
 
 class SelfAttention(nn.Module):
-    def __init__(self, input_size, embed_size=128, num_heads=config.num_heads, mask=mach_mask):
+    def __init__(self, input_size, embed_size=128, num_heads=config.num_heads, mask=mach_mask,
+                 use_family_bias=None):
         super(SelfAttention, self).__init__()
         self.mask = mask
         self.emb_size = embed_size
@@ -143,7 +144,9 @@ class SelfAttention(nn.Module):
         self.norm2 = nn.LayerNorm(embed_size)
 
         self.scale_fkt = 1 / sqrt(embed_size)
-        if config.use_family_relations:
+        if use_family_bias is None:
+            use_family_bias = config.use_family_relations
+        if use_family_bias:
             self.family_bias = nn.Parameter(T.full((num_heads,), 0.1))
 
     def forward(self, state_emb, valid=None, same_family=None):
@@ -190,18 +193,20 @@ class SelfAttention(nn.Module):
 class ActorNetwork(nn.Module):
 
     def __init__(self, input_size, dim_k=128, dim_v=128, num_heads=config.num_heads,
-                 chkpt_dir=os.path.join(experi_dir(), 'param')):
+                 chkpt_dir=os.path.join(experi_dir(), 'param'), relation_mode=None):
         super(ActorNetwork, self).__init__()
         self.checkpoint_file = os.path.join(chkpt_dir, 'actor_torch_ppo.pt')
 
-        self.state_encoder = FamilyStateEncoder(input_size) if config.use_family_relations else None
+        self.state_encoder = (FamilyStateEncoder(input_size, relation_mode)
+                              if config.use_family_relations else None)
         if self.state_encoder is not None:
             input_size = self.state_encoder.output_dim
 
         # self.emb = SharedNetwork(input_size, dim_k)
 
-        self.attention = SelfAttention(input_size, dim_k, num_heads)
-        self.attention_2 = SelfAttention(dim_k, dim_k, num_heads)
+        use_family_bias = self.state_encoder is not None and self.state_encoder.use_same_family
+        self.attention = SelfAttention(input_size, dim_k, num_heads, use_family_bias=use_family_bias)
+        self.attention_2 = SelfAttention(dim_k, dim_k, num_heads, use_family_bias=use_family_bias)
         # self.attention_3 = SelfAttention(dim_k, num_heads)
 
         self.fc_out = nn.Sequential(
@@ -218,30 +223,19 @@ class ActorNetwork(nn.Module):
         self.attn_weights_1 = None
         self.attn_weights_2 = None
 
-    def forward(self, state):
-        # x = self.emb(state)
-        valid = action_mask = same_family = None
+    def forward(self, state, valid=None):
+        same_family = None
         if self.state_encoder is not None:
             state, valid, action_mask, same_family = self.state_encoder(state)
         x, self.attn_weights_1 = self.attention(state, valid, same_family)
         x, self.attn_weights_2 = self.attention_2(x, valid, same_family)
         # x = self.attention_3(x)
-        prio = self.fc_out(x)
-        if action_mask is not None:
-            return Categorical(logits=prio.squeeze(-1).masked_fill(~action_mask, float('-inf')))
-        dist = T.squeeze(prio)  # squeeze from 3-dim to 1-dim
-        # if the shape is (1, 1, 1), matrix will be squeezed to 0 dim
-        if dist.dim() == 0:
-            dist = T.unsqueeze(dist, 0)
-        # mask
-        mask = T.zeros(state.shape[1]).to(self.device)
-        for i in range(config.num_all_machine):
-            mask[-1 - i] = 1
-        mask = mask.to(T.bool)
-        dist = dist.masked_fill(mask, float("-1e20"))
-        dist = T.softmax(dist, dim=-1)
-        dist = Categorical(dist)
-        return dist
+        logits = self.fc_out(x).squeeze(-1)
+        if self.state_encoder is None:
+            positions = T.arange(state.shape[1], device=state.device)
+            row_counts = state.shape[1] if valid is None else valid.sum(dim=1, keepdim=True)
+            action_mask = positions < row_counts - config.num_all_machine
+        return Categorical(logits=logits.masked_fill(~action_mask, float('-inf')))
 
     def save_checkpoint(self):
         T.save(self.state_dict(), self.checkpoint_file)
@@ -255,19 +249,21 @@ class ActorNetwork(nn.Module):
 
 class CriticNetwork(nn.Module):
     def __init__(self, input_size, dim_k=128, dim_v=128, num_heads=config.num_heads,
-                 chkpt_dir=os.path.join(experi_dir(), 'param')):
+                 chkpt_dir=os.path.join(experi_dir(), 'param'), relation_mode=None):
         super(CriticNetwork, self).__init__()
 
         self.checkpoint_file = os.path.join(chkpt_dir, 'critic_torch_ppo.pt')
 
-        self.state_encoder = FamilyStateEncoder(input_size) if config.use_family_relations else None
+        self.state_encoder = (FamilyStateEncoder(input_size, relation_mode)
+                              if config.use_family_relations else None)
         if self.state_encoder is not None:
             input_size = self.state_encoder.output_dim
 
         # self.emb = SharedNetwork(input_size, dim_k)
 
-        self.attention = SelfAttention(input_size, dim_k, num_heads)
-        self.attention_2 = SelfAttention(dim_k, dim_k, num_heads)
+        use_family_bias = self.state_encoder is not None and self.state_encoder.use_same_family
+        self.attention = SelfAttention(input_size, dim_k, num_heads, use_family_bias=use_family_bias)
+        self.attention_2 = SelfAttention(dim_k, dim_k, num_heads, use_family_bias=use_family_bias)
         # self.attention_3 = SelfAttention(dim_k, num_heads)
 
         self.fc_out = nn.Sequential(
@@ -286,10 +282,8 @@ class CriticNetwork(nn.Module):
         self.attn_weights_1 = None
         self.attn_weights_2 = None
 
-    def forward(self, state):
-        # x = self.emb(state)
-
-        valid = same_family = None
+    def forward(self, state, valid=None):
+        same_family = None
         if self.state_encoder is not None:
             state, valid, _, same_family = self.state_encoder(state)
         x, self.attn_weights_1 = self.attention(state, valid, same_family)
@@ -316,7 +310,7 @@ class CriticNetwork(nn.Module):
 
 class Agent:
     def __init__(self, input_size, gamma=0.99, alpha=0.00001, gae_lambda=0.98, policy_clip=0.2,
-                 batch_size=5, n_epochs=10):
+                 batch_size=5, n_epochs=10, relation_mode=None):
         self.gamma = gamma
         self.policy_clip = policy_clip
         self.n_epochs = n_epochs
@@ -324,8 +318,8 @@ class Agent:
         self.lr = alpha
 
         # actor critic instantiation
-        self.actor = ActorNetwork(input_size).to('cuda:0' if T.cuda.is_available() else 'cpu')
-        self.critic = CriticNetwork(input_size).to('cuda:0' if T.cuda.is_available() else 'cpu')
+        self.actor = ActorNetwork(input_size, relation_mode=relation_mode)
+        self.critic = CriticNetwork(input_size, relation_mode=relation_mode)
         # self.emb = SharedNetwork(input_size, alpha).to('cuda:0' if T.cuda.is_available() else 'cpu')
         print(self.actor.device)
         self.memory = PPOMemory(batch_size)
@@ -356,20 +350,24 @@ class Agent:
         self.critic.load_checkpoint()
         # self.emb.load_checkpoint()
 
+    def _network_input(self, observation):
+        if isinstance(observation, dict):
+            return observation
+        return T.as_tensor(observation, dtype=T.float, device=self.actor.device).unsqueeze(0)
+
+    @T.no_grad()
+    def greedy_action(self, observation):
+        return self.actor(self._network_input(observation)).probs.argmax(dim=-1).item()
+
+    @T.no_grad()
+    def estimate_value(self, observation):
+        return self.critic(self._network_input(observation)).item()
+
     @T.no_grad()
     def choose_action(self, observation):
-        if isinstance(observation, dict):
-            state = observation
-        else:
-            state_ary = np.array([observation])
-            state = T.tensor(state_ary, dtype=T.float).to(self.actor.device)
-        # state = self.emb(state)
-
-        dist = self.actor(state)  # get the priority of each job
-
+        state = self._network_input(observation)
+        dist = self.actor(state)
         value = self.critic(state)
-
-        # choose action
         action = dist.sample()
         probs = T.squeeze(dist.log_prob(action)).item()
         action = T.squeeze(action).item()  # get the value
@@ -377,48 +375,46 @@ class Agent:
 
         return action, probs, value
 
-    def learn(self):
+    def _advantages(self, rewards, values, dones, bootstrap_value):
+        advantages = np.empty(len(rewards), dtype=np.float32)
+        next_value = bootstrap_value
+        next_advantage = 0.0
+        for i in reversed(range(len(rewards))):
+            continuation = 1 - int(dones[i])
+            delta = rewards[i] + self.gamma * next_value * continuation - values[i]
+            next_advantage = delta + self.gamma * self.gae_lambda * continuation * next_advantage
+            advantages[i] = next_advantage
+            next_value = values[i]
+        return advantages
+
+    def learn(self, bootstrap_value=0.0):
         for _ in range(self.n_epochs):
             state_arr, action_arr, old_prob_arr, vals_arr, reward_arr, dones_arr, batches \
                 = self.memory.generate_batches()
 
-            values = vals_arr
-            advantage = np.zeros(len(reward_arr), dtype=np.float32)
-
-            # calculate discounted reward and advantage funciton
-            for t in range(len(reward_arr) - 1):
-                discount = 0.98  # gamma
-                a_t = 0  # advantage function
-                for k in range(t, len(reward_arr) - 1):
-                    a_t += discount * (reward_arr[k] + self.gamma * values[k + 1] * (1 - int(dones_arr[k])) - values[k])
-
-                    discount *= self.gamma * self.gae_lambda
-
-                advantage[t] = a_t
-
-            advantage = T.tensor(advantage).to(self.actor.device)
-
-            values = T.tensor(values).to(self.actor.device)
+            advantage = T.as_tensor(self._advantages(reward_arr, vals_arr, dones_arr, bootstrap_value),
+                                    device=self.actor.device)
+            values = T.as_tensor(vals_arr, dtype=T.float32, device=self.actor.device)
 
             for batch in batches:
                 # convert np into tensor
                 action_batch = T.tensor(action_arr[batch]).to(self.actor.device)
                 old_prob_batch = T.tensor(old_prob_arr[batch]).to(self.actor.device)
+                valid = None
                 if isinstance(state_arr[batch[0]], dict):
                     state_pad = list(state_arr[batch])
                 else:
-                    state_batch = []
-                    for state in state_arr[batch]:
-                        state_batch.append(T.tensor(state, dtype=T.float, requires_grad=True).to(self.actor.device))
-                    state_pad = pad_sequence(state_batch, batch_first=True).to(self.actor.device)
+                    state_batch = [
+                        T.as_tensor(state, dtype=T.float, device=self.actor.device) for state in state_arr[batch]
+                    ]
+                    state_pad = pad_sequence(state_batch, batch_first=True)
+                    row_counts = T.tensor([len(state) for state in state_batch], device=self.actor.device)
+                    valid = T.arange(state_pad.shape[1], device=self.actor.device) < row_counts[:, None]
 
-                dist_batch = self.actor(state_pad)
-
+                dist_batch = self.actor(state_pad, valid)
                 new_probs_batch = dist_batch.log_prob(action_batch)
-
-                prob_ratio = new_probs_batch.exp() / old_prob_batch.exp()
-
-                value_batch = self.critic(state_pad)
+                prob_ratio = (new_probs_batch - old_prob_batch).exp()
+                value_batch = self.critic(state_pad, valid)
                 value_batch = T.squeeze(value_batch)
                 # print("value batch", value_batch.is_leaf)
 

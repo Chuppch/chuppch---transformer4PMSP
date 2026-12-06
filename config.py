@@ -1,6 +1,5 @@
 import datetime
 import numpy as np
-import matplotlib.pyplot as plt
 
 """Env Config"""
 
@@ -19,7 +18,7 @@ N = num_init_job + num_batch * num_job_in_batch
 
 # number of types of job and machine
 max_job_family = 8
-num_job_family = 8
+num_job_family = 12
 
 # Relation mode removes fixed family slots; keep the original mode for comparison.
 use_family_relations = True
@@ -41,10 +40,12 @@ num_slow_machine = 6
 num_all_machine = num_fast_machine + num_slow_machine
 num_machine_family = 2
 
-MP = (N * 10 + (N + num_job_family) * 10 / 2) \
-     / (num_fast_machine + num_slow_machine)
-d_min = (1 - r - R / 2) * MP + setup_time
-d_max = (1 - r + R / 2) * MP + setup_time
+def due_date_bounds(num_families):
+    load = (N * 10 + (N + num_families) * 10 / 2) / num_all_machine
+    return (1 - r - R / 2) * load + setup_time, (1 - r + R / 2) * load + setup_time
+
+
+d_min, d_max = due_date_bounds(num_job_family)
 
 """RL Config"""
 input_size = 3 + num_machine_family + (0 if use_family_relations else 2 * max_job_family)
@@ -61,10 +62,12 @@ num_heads = 2
 batch_size = 64
 n_epochs = 4
 alpha = 0.0001
-num_episode = 12000
+num_episode = 10
 
 
 def plot_learning_curve(x, scores, figure_file):
+    import matplotlib.pyplot as plt
+
     running_avg = np.zeros(len(scores))
     for i in range(len(running_avg)):
         running_avg[i] = np.mean(scores[max(0, i - 20):(i + 1)])
@@ -75,6 +78,8 @@ def plot_learning_curve(x, scores, figure_file):
 
 
 def plot_tardiness_curve(x, scores, figure_file):
+    import matplotlib.pyplot as plt
+
     running_avg = np.zeros(len(scores))
     for i in range(len(running_avg)):
         running_avg[i] = -np.mean(scores[max(0, i - 20):(i + 1)])
@@ -85,6 +90,8 @@ def plot_tardiness_curve(x, scores, figure_file):
 
 
 def plot_each_step(x, scores, figure_file):
+    import matplotlib.pyplot as plt
+
     plt.figure(3)
     plt.plot(x, scores)
     plt.title('tardiness of each step')

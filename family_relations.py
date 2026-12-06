@@ -89,15 +89,19 @@ class FamilyStateEncoder(nn.Module):
     Pairwise equality is supplied separately to preserve same-family relations
     even when a symmetric setup graph gives two families identical embeddings.
     """
-    def __init__(self, input_size):
+    def __init__(self, input_size, relation_mode=None):
         super().__init__()
-        self.fre = FamilyRelationEncoder(config.relation_dim, config.relation_hidden)
+        self.fre = (None if relation_mode == "local"
+                    else FamilyRelationEncoder(config.relation_dim, config.relation_hidden))
+        # The original relationship path also uses a same-family attention bias.
+        self.use_same_family = relation_mode is None
         self.output_dim = input_size + 1 + config.relation_dim
+        self.register_buffer("_device_anchor", torch.empty(0), persistent=False)
 
     def forward(self, observations):
         if isinstance(observations, dict):
             observations = [observations]
-        device = next(self.parameters()).device
+        device = self._device_anchor.device
         states, actions, relations = [], [], []
         for observation in observations:
             base = torch.as_tensor(observation['state'], dtype=torch.float32, device=device)
@@ -109,17 +113,27 @@ class FamilyStateEncoder(nn.Module):
             indices = family.clamp_min(0)
             if (indices >= len(setup)).any():
                 raise ValueError('Family ID outside setup matrix')
-            embedding = self.fre(setup, current, setup_scale=config.setup_time)
             direct = base.new_zeros((len(base), 1))
             if current >= 0:
                 direct[:, 0] = setup[current, indices] * known / config.d_max
-            states.append(torch.cat((base, direct, embedding[indices] * known[:, None]), dim=-1))
+
+            if self.fre is None:
+                # Match the global model's input width without providing global information.
+                global_features = base.new_zeros((len(base), config.relation_dim))
+            else:
+                embedding = self.fre(setup, current, setup_scale=config.setup_time)
+                global_features = embedding[indices] * known[:, None]
+            states.append(torch.cat((base, direct, global_features), dim=-1))
             actions.append(torch.arange(len(base), device=device) < observation['job_count'])
-            relations.append(((family[:, None] == family[None, :]) & known[:, None] & known[None, :]).float())
+            if self.use_same_family:
+                relations.append(((family[:, None] == family[None, :]) & known[:, None] & known[None, :]).float())
         state = pad_sequence(states, batch_first=True)
         valid = pad_sequence([torch.ones(len(s), dtype=torch.bool, device=device) for s in states], batch_first=True)
         action_mask = pad_sequence(actions, batch_first=True)
-        width = state.shape[1]
-        same_family = torch.stack([torch.nn.functional.pad(r, (0, width-len(r), 0, width-len(r)))
-                                   for r in relations])
+        same_family = None
+        if self.use_same_family:
+            width = state.shape[1]
+            same_family = torch.stack([
+                torch.nn.functional.pad(r, (0, width - len(r), 0, width - len(r))) for r in relations
+            ])
         return state, valid, action_mask, same_family
