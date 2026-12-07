@@ -1,0 +1,1528 @@
+{
+  "dev_main": [
+    {
+      "entropy": [
+        7001,
+        0
+      ],
+      "fingerprint": "c1af81607a044c667c400dd1bc6e4f71a0a2e43eef22e4bba4ba6d2239337398"
+    },
+    {
+      "entropy": [
+        7001,
+        1
+      ],
+      "fingerprint": "c436c62ed4645e324dfbecd0f736ca5f68a7a297fbf8ffe55886cefd95396683"
+    },
+    {
+      "entropy": [
+        7001,
+        2
+      ],
+      "fingerprint": "734784b032a555413ca7e4694d492df2977bd76f3e38f97af1c01590448d0300"
+    },
+    {
+      "entropy": [
+        7001,
+        3
+      ],
+      "fingerprint": "a04ecc0ebd67eda25187280cc8904e61767ddbeaf401cadd13814ff874f5ccd0"
+    },
+    {
+      "entropy": [
+        7001,
+        4
+      ],
+      "fingerprint": "4e18489117285a8802ecae8a2b1b2b08e3a5911658b7bf00a2890aa1caf2aea1"
+    },
+    {
+      "entropy": [
+        7001,
+        5
+      ],
+      "fingerprint": "ee1a03c2d6ae133a31b4970448efb8ee368db78cae6bf35227a75f45437d9a18"
+    },
+    {
+      "entropy": [
+        7001,
+        6
+      ],
+      "fingerprint": "65e6485f43d289ac41e904d8b148d50283d29a80b82f64bd0a66a0a0e20f236b"
+    },
+    {
+      "entropy": [
+        7001,
+        7
+      ],
+      "fingerprint": "58bef268040cd61af184ea2d6b621690e80a7c1ee188e8dfb3955e2b270723e1"
+    },
+    {
+      "entropy": [
+        7001,
+        8
+      ],
+      "fingerprint": "cbd5c165b6ee98ff3d36e7748f487712e5ff173ef65ceb1ef2a8715cb5c4c5e9"
+    },
+    {
+      "entropy": [
+        7001,
+        9
+      ],
+      "fingerprint": "1abc6ad5fd64bd2bd21ce265d519da176093d1604ac771e55ac80b0559fbfee7"
+    },
+    {
+      "entropy": [
+        7001,
+        10
+      ],
+      "fingerprint": "b9ab2b7dc875ab37b88cf324846ae838a9dc0a5fcebe53b0ee8a50f18ed9d115"
+    },
+    {
+      "entropy": [
+        7001,
+        11
+      ],
+      "fingerprint": "cc583ed1f449bb19d4e4764ae06b10e5483e7bba70fd91cfe502e1fbdc1fcdc1"
+    },
+    {
+      "entropy": [
+        7001,
+        12
+      ],
+      "fingerprint": "f4f6cd8eda019e7258baeb3527d242cb3984f9cb4b40d6c9cebe87145c63f969"
+    },
+    {
+      "entropy": [
+        7001,
+        13
+      ],
+      "fingerprint": "57e41811623fdca2a2c4dccb8a6445b78e6cfdb68bb87248b6f2574e482ba3ef"
+    },
+    {
+      "entropy": [
+        7001,
+        14
+      ],
+      "fingerprint": "fea5334ad2e0fa5475f58dd8ce47b2336473e3f30123485e2735c9598239eab1"
+    },
+    {
+      "entropy": [
+        7001,
+        15
+      ],
+      "fingerprint": "9b615b2b9125e7c3ba6ad9b74fa3705b99fee07f478496e4e2236356c2454b91"
+    },
+    {
+      "entropy": [
+        7001,
+        16
+      ],
+      "fingerprint": "fc42315ff54203f37f82dac1475e1aa82012a7e479b38d63518e3f696dc3f9c0"
+    },
+    {
+      "entropy": [
+        7001,
+        17
+      ],
+      "fingerprint": "208609e344b92deae3e70a0cb543bd7043c6ddde28c1fe50770a3bc23d882487"
+    },
+    {
+      "entropy": [
+        7001,
+        18
+      ],
+      "fingerprint": "a0d95843ab2348a4b5bcf4bd5be21fe570f82b0d2baaae139424f2ba5fd86953"
+    },
+    {
+      "entropy": [
+        7001,
+        19
+      ],
+      "fingerprint": "f0b7b88f820927f3e9d669999e68a21e41fcc81227c3cf9de0de7386e87fcfec"
+    },
+    {
+      "entropy": [
+        7001,
+        20
+      ],
+      "fingerprint": "2031de771f4c6ea708ca22e3c91c9b95fc2ab1ffd6ed693faa73460288ff04ed"
+    },
+    {
+      "entropy": [
+        7001,
+        21
+      ],
+      "fingerprint": "bcdb372d8348f1ffd59390c3f5d41668d708d941f580fb6ef55dd50a2f1ed8ff"
+    },
+    {
+      "entropy": [
+        7001,
+        22
+      ],
+      "fingerprint": "d016df259bc7cf0d19f9cbee6a9260c3009613cc42c9588f21266d4fe84ca841"
+    },
+    {
+      "entropy": [
+        7001,
+        23
+      ],
+      "fingerprint": "2c9172762a8108227a4d85444c37f8691dc1e4f6902fc41dcdd8fef33c4bc153"
+    },
+    {
+      "entropy": [
+        7001,
+        24
+      ],
+      "fingerprint": "3cbe3e4df4925933e42b084595aa54bfaea6fab9b5edc7d8c0f0e3bcaa590f4c"
+    },
+    {
+      "entropy": [
+        7001,
+        25
+      ],
+      "fingerprint": "c9ad75e43ed4586b04fc130f014e11752c8635c7f9f1e2471ef70d6be003f04d"
+    },
+    {
+      "entropy": [
+        7001,
+        26
+      ],
+      "fingerprint": "64bb0e1228fba1e46d8123359d518dfe25466c961ff18bbdb3302486dab86b1f"
+    },
+    {
+      "entropy": [
+        7001,
+        27
+      ],
+      "fingerprint": "2b54b5bcf8f23b908b4dff92497db8d89807ba0779796f1f975c0679a3b62e67"
+    },
+    {
+      "entropy": [
+        7001,
+        28
+      ],
+      "fingerprint": "fdab68d7ea63c792be293650964ee7530083f5717d18d565e589669b3d5086a6"
+    },
+    {
+      "entropy": [
+        7001,
+        29
+      ],
+      "fingerprint": "a5725130604572436c66ac1ab8f6b445aeaf492e6fdbe83b08fee02524e93102"
+    },
+    {
+      "entropy": [
+        7001,
+        30
+      ],
+      "fingerprint": "ba0bcfcdc079f3182bf0fcc6e4641406d7229f182f558b8e0bb3836f5ce93b9d"
+    },
+    {
+      "entropy": [
+        7001,
+        31
+      ],
+      "fingerprint": "d1ae77059032c3fabe0dc3297f927814fefa8b93058245a99590991f9532a941"
+    },
+    {
+      "entropy": [
+        7001,
+        32
+      ],
+      "fingerprint": "ae5dfd5dae8612ee4f235adaf88e8262d6c92f56bf26f00eaaab6e2b8a0424d3"
+    },
+    {
+      "entropy": [
+        7001,
+        33
+      ],
+      "fingerprint": "696b494d32ef556bda5970b7c821322bf4c9fac878c719c7146fb3cad9be8345"
+    },
+    {
+      "entropy": [
+        7001,
+        34
+      ],
+      "fingerprint": "de0e69d147364aa28d2ab90574fe91837f89bdd44fdfc798d422d199090e4876"
+    },
+    {
+      "entropy": [
+        7001,
+        35
+      ],
+      "fingerprint": "0818c4feabc0f7f20956a7f6fa1a14399d5ac34fc24d7ba9f0cde016fe59cc6b"
+    },
+    {
+      "entropy": [
+        7001,
+        36
+      ],
+      "fingerprint": "26013704fd357def6dc88eca0b6b81d3638eacb4496bd2549277cbf81ca96039"
+    },
+    {
+      "entropy": [
+        7001,
+        37
+      ],
+      "fingerprint": "6e3afdf3673aa8a20d84950175fe885dac687b8e451063d388544a2ab4fed064"
+    },
+    {
+      "entropy": [
+        7001,
+        38
+      ],
+      "fingerprint": "eb0ec7bbd87365bba7c392b3bbcf84088ecf1cdae70a114fcfaaadda8ccd08a2"
+    },
+    {
+      "entropy": [
+        7001,
+        39
+      ],
+      "fingerprint": "4d09600100f51ff1a37d7a2162f7cb9ef9cc79379cf5529b18271459d30bf666"
+    },
+    {
+      "entropy": [
+        7001,
+        40
+      ],
+      "fingerprint": "10afa5ca05534488af0be76076d108bb075d71546c4f8eff0f73944651da6d70"
+    },
+    {
+      "entropy": [
+        7001,
+        41
+      ],
+      "fingerprint": "2d90c77d160e7efa516a2ecec958a72e153988592c8110c5b82ca34c5af9712a"
+    },
+    {
+      "entropy": [
+        7001,
+        42
+      ],
+      "fingerprint": "15abb28f4926e7b8be860ac1bf31b34977d63d69f23b1170838cd1c6ce244279"
+    },
+    {
+      "entropy": [
+        7001,
+        43
+      ],
+      "fingerprint": "f8d5e33d935dacd5637a63a0b2dbfc6698952400c62aed0c6c95a66f9afcce52"
+    },
+    {
+      "entropy": [
+        7001,
+        44
+      ],
+      "fingerprint": "b86c09c254e0fd1573d488361026246592a57ff851d283f773b5c9d3aae16b47"
+    },
+    {
+      "entropy": [
+        7001,
+        45
+      ],
+      "fingerprint": "6d90a93bc993b8cefb73fdd57f9bbdbbe5efa4a7465294ea04367b5ce824bda2"
+    },
+    {
+      "entropy": [
+        7001,
+        46
+      ],
+      "fingerprint": "034fda13af9e9e97c4705c2d1a9601ece33c76640868e6220f481c9907c94c96"
+    },
+    {
+      "entropy": [
+        7001,
+        47
+      ],
+      "fingerprint": "155174801cf34121f0ac8bdd20d12d780398317ca423a214b997c3190be0d509"
+    },
+    {
+      "entropy": [
+        7001,
+        48
+      ],
+      "fingerprint": "39249cf4e703752fa18015bf66cff98b9104675572d331e40f697f78a074c62f"
+    },
+    {
+      "entropy": [
+        7001,
+        49
+      ],
+      "fingerprint": "78f11d45dcad6048e4fdf2d0393a3de5d939e3903647264bfe8cf4552d4fdb1f"
+    }
+  ],
+  "holdout_main": [
+    {
+      "entropy": [
+        8001,
+        8,
+        0
+      ],
+      "fingerprint": "c14ac940f282b1fdec9fd4f2e9fdf7fd0ee70b79db1d2984ada8940879d27aea"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        1
+      ],
+      "fingerprint": "70cd66ba8d358c5fc07fa6b4b9cd97d2e9b0e5f452b9802f9591ab3e31d99ad0"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        2
+      ],
+      "fingerprint": "15e17e5023e9254f0fa977c775f6ffa691931a959faa6e60c087708d03a40f9e"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        3
+      ],
+      "fingerprint": "901baf9c1202db89b7f070322483913064467eb3396792313da1faf585c9e047"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        4
+      ],
+      "fingerprint": "370903c87a679f7fa7db406453cc0a60f253fc56dfd2087ae2c9291deaee3ebd"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        5
+      ],
+      "fingerprint": "54ec806787bfb9d4db4a894de47b5ce531ae6267b790a37aa0bccd685a129332"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        6
+      ],
+      "fingerprint": "01d5cbe4b30e5d7e635eb120e0d2c2ac3aa4851dc607b52d558a0e5476c79b0f"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        7
+      ],
+      "fingerprint": "9e64dd62c06960bd2f51ab337699758f8d524c066d51bcceebc719871f6901c7"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        8
+      ],
+      "fingerprint": "ab419a4b73b7b490dd252c36b3efa901106b9ab5c08a1edac4396b270484ba12"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        9
+      ],
+      "fingerprint": "454ee152e550effdfb22042522b346c512674beb2b2f222e96e2eba391beb0fe"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        10
+      ],
+      "fingerprint": "6c7d15debf26a07a801d3bf21793cf017b74f40f052a6d494dd902a8e1d6c7d4"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        11
+      ],
+      "fingerprint": "15149067085413ad1b21440435b3c8731b0955ebded9dbfb66de37936fa301ed"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        12
+      ],
+      "fingerprint": "e8bb7decfa4a5a37314a0fc38cedc246e5a3e6466e04d566b1b1e5f9530c1e89"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        13
+      ],
+      "fingerprint": "76eaca1d90eeb2f6f588c101e343ec6a8bcb12a7cfc05d6a3acdd7cc9f840987"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        14
+      ],
+      "fingerprint": "1d8bbfcc3dbdf02cbf29113dd0754c6b963395f30106fc250dc144fd9aa14f58"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        15
+      ],
+      "fingerprint": "58a8c18911f2824c6c9b9c8a4540af6430a0329e6dcac1df0e0f049a0929d846"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        16
+      ],
+      "fingerprint": "87ae3af626da7ff4274cf4876231cab49f40a7cd0e1610d56b483b7df96bb348"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        17
+      ],
+      "fingerprint": "ff6076f7fe1112181875a19c92a5dcafe447b0f697a43ae22225de8eefb5f58a"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        18
+      ],
+      "fingerprint": "0c8a7e13f48560107d2dd7c9ed751832fceeb1ff8814845e9d39570023236b64"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        19
+      ],
+      "fingerprint": "4e71b58019b44652af009af1d6216d2fd042720ed8872c31b1a363347ada955f"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        20
+      ],
+      "fingerprint": "6116e481df6d783a76e116482963d56268a349479a01a7f10d4283370933367a"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        21
+      ],
+      "fingerprint": "99de6c65c975bc8b7c314ac0ec03ffa33ac7520f60cef5a46fc1728bffd05178"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        22
+      ],
+      "fingerprint": "b05d4f75b0bd82176980027bdf4a9c68d622433d7920bf614930a18a4c3b0a29"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        23
+      ],
+      "fingerprint": "01a1de79334bd55f03eeb778999dbc04b48b06b4c9c6911bcdac6bc9b93ae1b9"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        24
+      ],
+      "fingerprint": "cb6a612098178d94af9bc8f21ba54b78159aaa6ff52b87fa65337cb56fa97049"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        25
+      ],
+      "fingerprint": "9fb60f2c87ebc0b712836ff9a013589c4a5c9a0e9c2cd012b2e06e0e7fdde0b3"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        26
+      ],
+      "fingerprint": "510da5da73ec2a4c57da7823d53bafef1b9fc01b53585e4403879e617476bd82"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        27
+      ],
+      "fingerprint": "9432bad7125df240f18f737cd614da573e6690f685f1815f34464eab064f3ce6"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        28
+      ],
+      "fingerprint": "1b46136ba7b08d70e2f6813f80e48181b6ca7e8bee886f371d59dad1a1bac1f2"
+    },
+    {
+      "entropy": [
+        8001,
+        8,
+        29
+      ],
+      "fingerprint": "1ebe27b45850457d5a93b8486a8c5227277cbedcceb22107c4a3fbdd6ecde85b"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        0
+      ],
+      "fingerprint": "803eca4bea2b3eebfe7675bd8f5afbb37ec6dd755fb58a4d7587bee3a18750dc"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        1
+      ],
+      "fingerprint": "1813dcc08135db3ad8e436ee7249c2922ee3fddf03d160d8b136bd25d596f492"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        2
+      ],
+      "fingerprint": "c75308c537fb8f07f054d3a00133586dc8eb337f86924880d6fdca9b9ee5c187"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        3
+      ],
+      "fingerprint": "38d81ba6fad7115f94528364787117a6ce8ddfd5bc2a4c008b6fdaa0270825c0"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        4
+      ],
+      "fingerprint": "b6950a19715470bc070f82296e1253724ca9977e61984e2bcd9ccd3a7ec7d6ab"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        5
+      ],
+      "fingerprint": "0920d92f3f58840d2761c0dcd63e15b17128c0c17be90f176b6f09b8190eaecd"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        6
+      ],
+      "fingerprint": "7cb43179df89aadd48f740d9d878606eb5422ff1d6c1d0f4ceb800bb7538e809"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        7
+      ],
+      "fingerprint": "321f63ff526b1dafe06cd46a7ca852e8c730a323077117f6ea65373f374d81bc"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        8
+      ],
+      "fingerprint": "63154dd69f59d0a378c6bc8af65ec50d7e2c03b6b58ea87c778a6f839b7e5025"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        9
+      ],
+      "fingerprint": "01b49fd90a73bad65bf4dd5e1e71606a0bfdcd6eb734254315871a3cde1550fe"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        10
+      ],
+      "fingerprint": "378ca91af4b36971d23fd9175467d08003250e071dd1ef4c82fc6981154594df"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        11
+      ],
+      "fingerprint": "7bc9cb5d2b3943fc051db31f6e38d58e3eab254ca8efc244b78b3c6c56107a7d"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        12
+      ],
+      "fingerprint": "849a7eb5223d48b9d8a5c53d27a429bc857dea6192a24654989bf84fac037758"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        13
+      ],
+      "fingerprint": "ae8841fb9b3cccf08396ae56013024f40ad38117adbe3594bf5b2a2b534380a5"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        14
+      ],
+      "fingerprint": "6223cc6ea7d035e617ca3d355667967cce1e2351a8da8de3674e51c293b0ac0a"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        15
+      ],
+      "fingerprint": "650ff42d70846903f459afd4de5ce918196503baa0fe99861fdce776225b45b4"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        16
+      ],
+      "fingerprint": "71890f153b63f8bb39d1017aa4fd131d21bd16b157eec29cec51a7ce4a02d6f5"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        17
+      ],
+      "fingerprint": "fc5956b6d25908c8073ec3cd9d509284b36d9b4355be4329c8633d3d228b1b37"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        18
+      ],
+      "fingerprint": "8063acb09595f662dd528c4768ecf58b099a57870a4c60bcd64aa83de04b0f36"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        19
+      ],
+      "fingerprint": "f7f93fcc5aca7cdf7d4bb6a5658624ea9fee30b6d6f63af1c105c48f5a172cff"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        20
+      ],
+      "fingerprint": "9c260f2d9cbb9a7e681706f7a1611217b026dc2d4f0146cfbfa5a63c3b0d5b57"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        21
+      ],
+      "fingerprint": "aca02353027cdb13dab75aae6cefd12d7d5ba0914ffb32fb03a2cadfb572c3e3"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        22
+      ],
+      "fingerprint": "8ad4b6f10db23892978fdc65e8e1d27eb393eb2e9537f8475317c659a39eace3"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        23
+      ],
+      "fingerprint": "088cd4048214b07f2e09be92cc0a7411d7d9759d49e50c1fdaf609e939a4ba33"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        24
+      ],
+      "fingerprint": "99529e60e32d90adb226713aa56ea2947db7fb4b17ca6ab2e1e73507a6349294"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        25
+      ],
+      "fingerprint": "3fb7443cb247b9e855d5074a01259a57bd04d8b187ec7b6625023ed9e2d6c4c4"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        26
+      ],
+      "fingerprint": "5de2f6b972884feb445e77bf526f47ab6fd0bd07e036234401f6d4fb0773ca1f"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        27
+      ],
+      "fingerprint": "4a0ffa12892efb4568330fafdd7037005a7ba4a3d887fdaffa25fe506693da03"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        28
+      ],
+      "fingerprint": "d91638f30c59315c309e95d6a06cb421954d89a9576841369673405bf9c1ad64"
+    },
+    {
+      "entropy": [
+        8001,
+        12,
+        29
+      ],
+      "fingerprint": "b4ee44d9427abd2e7c648925a9c981f6a75c11502deb9d4e19a2526331c80423"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        0
+      ],
+      "fingerprint": "b8ff9f698bcbe27729c68d6a825a887dfbb3162d0dc55d94374f4c1489ebb77d"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        1
+      ],
+      "fingerprint": "36e85f923e0ecb1a3ae0f10e81eeaa60184ea2ae071dce0fd129e9bef28ff050"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        2
+      ],
+      "fingerprint": "0b9a2fa9bdb818aa212363a87a15b3fcfe702f9308ace640fb4fcf0ed2b33178"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        3
+      ],
+      "fingerprint": "6d3fff0e09b4358ab3a58749ef5f74973a76dc76c592a72049ae3dee991d6b2c"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        4
+      ],
+      "fingerprint": "817bd0b72c92400d65732b0ff1a9291ceae1365e8ca2be47248051479674b8d1"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        5
+      ],
+      "fingerprint": "245e9577267a51a543e6e5ede195ee62903940ac2d9b6b2db9dcdad33a474adb"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        6
+      ],
+      "fingerprint": "7048ce9ab01f0224afad9104f09eaa744c386eb7978193c59c2ece5019a9384a"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        7
+      ],
+      "fingerprint": "7a37926c1e268bb34188d9d697f4fff8410613ff30981e77d913922b26e6e363"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        8
+      ],
+      "fingerprint": "5f94c20544386b38035dbe4f79d6f2df2b30b0269b4c2defe75465ae41220e39"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        9
+      ],
+      "fingerprint": "1cdedd59688c5417fbceb00ed8ba2b86e9ecfc86619ef63ee2c338e97e533313"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        10
+      ],
+      "fingerprint": "33405b7fce67647498d6d52c695ccdd054303fc21a0b7156b784b95ed36cc16c"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        11
+      ],
+      "fingerprint": "811b30ca8da399c0dbc9507c7108dd6ed992b03b8f12caef013f12597e7ac9c3"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        12
+      ],
+      "fingerprint": "7e3ee20f4fae8932456d52815d4d9cf4af7cedf27e8138f0f7828c465557f634"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        13
+      ],
+      "fingerprint": "22e6d33c520e870bc9058e101fe49666bc465696dce5565b9ef4656c478f1694"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        14
+      ],
+      "fingerprint": "fdb0b0f2ff2298c92678cc94da19094d8c3fbde4d1591779b6262325814e7ad4"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        15
+      ],
+      "fingerprint": "5d5a7905b53a143dac80b0f8db63fac62de3ee9296963e07d2900163e25bf490"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        16
+      ],
+      "fingerprint": "8c1c6dd6e8d86fe725bc41e7c21b447ce9f29636fec23f53dc9517a189cceb54"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        17
+      ],
+      "fingerprint": "04c3c0b84ae5af6e6188dc8b670b0c0146922e33cbfa653a314ee7b1eaf449c5"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        18
+      ],
+      "fingerprint": "580ca45571a27b7a6d82f4fdf26ebd2c76430e82c21a3ca4114ccdfc102aaf7e"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        19
+      ],
+      "fingerprint": "815b9ca02a0a55bf6ff7b58efd0ab4019ad4a0c900988ed1657f5b2366f01399"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        20
+      ],
+      "fingerprint": "96cbee94ce2de7d25310b7192f12a0eeb7a181908adeb379424e27a16ec60598"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        21
+      ],
+      "fingerprint": "bcbfe8e468e449c62b1bcb61066daba2f39584352baf7961a64761c40c80d67a"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        22
+      ],
+      "fingerprint": "bca45caaf9e687489fda3c3856b042a7ba3a00a3c65054cb528a87a1d1c3400c"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        23
+      ],
+      "fingerprint": "b7990699739632b56f1dc3cf3a0c81eb5e6c7753ecb242344dab00653551fb3d"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        24
+      ],
+      "fingerprint": "d1cafe50298851e836893f065239465e1c12ec2135c56c957ec721d268c5e23a"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        25
+      ],
+      "fingerprint": "ba773eff05a89b7c34859a2809653aeef85effeffcdf07ec5216f4545a923ccd"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        26
+      ],
+      "fingerprint": "05d26249c9eef78ba1fceea787636a17e9d87ab6c9c2d48bb9763167854d2a87"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        27
+      ],
+      "fingerprint": "99f97169cf7bba13560eee9e69298a6b76c7af00527d1e0271ad532beed055d9"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        28
+      ],
+      "fingerprint": "52475185ba6b2b64c7615a0ca1045e5cb4622edbf899179f247aef905a9d7748"
+    },
+    {
+      "entropy": [
+        8001,
+        16,
+        29
+      ],
+      "fingerprint": "0d06c5ba61eec69706c840358c59c1f44f6f8bca02536300cc66ce8f05410a4c"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        0
+      ],
+      "fingerprint": "68e63bd1ab09fb7cfddd0d3ccbae2edf739f52d01d40eb98e9ec5bae11377291"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        1
+      ],
+      "fingerprint": "33a757d293b501ea06ed43f966c99fef41e14413e9e5c0481bd909e5240b84fb"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        2
+      ],
+      "fingerprint": "ed1db090bbcec3b4167262beaaa9d79156cbf3a0a19368cf27f8c0ac8dcaa95c"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        3
+      ],
+      "fingerprint": "5dccad0cc38c5b1d2d7c65c220543df1cf862b08fa77316c5b581fc604d9af7f"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        4
+      ],
+      "fingerprint": "5922c52396423f9da0b82a2606a76a737ea4be0e31c04d807358f2ab99741774"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        5
+      ],
+      "fingerprint": "a8825c1004e640ee7f5808b1d087a98b9dbdbf2485524dbe4bba4dcef414faa8"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        6
+      ],
+      "fingerprint": "da87ef1e7e4270d77bec9c27d630477c043beb4e5b5e239323f9b33e77d8d444"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        7
+      ],
+      "fingerprint": "912f58f0023b25a7a96fa8ffdf3082e7d677c18c8ddbb3f8587fb7dc1d075133"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        8
+      ],
+      "fingerprint": "996af38ba315fbd612f3971276e7179bcd9dc2e2f22451384b4a2ae8e851d447"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        9
+      ],
+      "fingerprint": "b5a494fccf31be78862313445f9f9f8c4b22fa56a35cce8f65d25416223767a3"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        10
+      ],
+      "fingerprint": "9147cba82ff87bae1efe71ee38973855a6c77bb6697e2fa242363964bf1e3252"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        11
+      ],
+      "fingerprint": "ead61db60a96170bcaa4d3945fa1d2c24373e700d21bb04959e69501a78312ee"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        12
+      ],
+      "fingerprint": "9f881e2d0e5d295b8ded2d0a22661df8471574be9493f29727576ef25ee20660"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        13
+      ],
+      "fingerprint": "5459477a22b1f41f306ed792d4b1cc9cdb1bd80306cc1f161a58836fb94ee07f"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        14
+      ],
+      "fingerprint": "13debbab07224136cc53974f442142e461f54801813548b19825cea2f121af1d"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        15
+      ],
+      "fingerprint": "1c2595d63b2522c1140194eaace663797feb5c92ac1282a46385b104257013d9"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        16
+      ],
+      "fingerprint": "96a1f5f7527d987c0b3f160e6cf273235cd02eef1ac08d2c807144537cc08580"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        17
+      ],
+      "fingerprint": "6bd0b782245cd0a07de772cf6346777e2e4a55e1eb594e3596d73a2289dbc591"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        18
+      ],
+      "fingerprint": "8b4a9b4dc4ba437b56d00df66cf37c32e88d377da175aba7b3ee0d82f1d41673"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        19
+      ],
+      "fingerprint": "fa8981e4657730cd1a8f27a6e3be1791a3de37c0d52ecd919fe139b1dc39be57"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        20
+      ],
+      "fingerprint": "4e3e3c2d658ee36bf8da4da7370f7a2cc2c55ea605bbb4b563efa25740e8f8e4"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        21
+      ],
+      "fingerprint": "f71646868de1af8cfb9bfc1dddee0f21ec566fb50b2a50ea4d9d7bed9adfab98"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        22
+      ],
+      "fingerprint": "70e0a588b0159709235d1a26187060996a858e2355500a67c84c0d2565f98025"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        23
+      ],
+      "fingerprint": "b10e46a015c7fb9afa8d1837e3582fa3cff856e26a95d102673f2fddaea5a438"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        24
+      ],
+      "fingerprint": "7079bd8ddda1575e6c4fc01e62d95a23cd3c599c0d65ccdc45ad2970c9f720d2"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        25
+      ],
+      "fingerprint": "eb8242051033bab2716364ad52c5f274ef9f94723f7565a216a22ed13f0dfca6"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        26
+      ],
+      "fingerprint": "1d9e4de3b285fc23bc6a1c3c36258417dadc1893b5a793579bb77a4ada416421"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        27
+      ],
+      "fingerprint": "163573a36f3afdf36006a5c4b4c6cacc8c5a8bd6bbf401e5b859e6e2fa0da8fa"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        28
+      ],
+      "fingerprint": "b6601d76f0ce6bba93e84e131ad7394276338d2247ea15e61eb8e12abd6d52ac"
+    },
+    {
+      "entropy": [
+        8001,
+        32,
+        29
+      ],
+      "fingerprint": "6ed7454421fc9a0fa5d038e5f5b93c5d7da35648e41b0b4ba4fd313bc7ac1299"
+    }
+  ],
+  "anchor_b0": [
+    {
+      "entropy": [
+        9001,
+        0
+      ],
+      "fingerprint": "500844c9327a4d58e6b836834dea1c475f450359d0492b4359e1ddbe3100037b"
+    },
+    {
+      "entropy": [
+        9001,
+        1
+      ],
+      "fingerprint": "acf9779bd81db8f9e78500328eebc94672e773fd5721371a09074c791a088a33"
+    },
+    {
+      "entropy": [
+        9001,
+        2
+      ],
+      "fingerprint": "5f96e50cbefc301f975526baa4f14dae5c8399f3ce0697bfc126c14d0aff5934"
+    },
+    {
+      "entropy": [
+        9001,
+        3
+      ],
+      "fingerprint": "0ae13b856fa30b6b6a2f9a8cb5d1d8f35226b62651b4e8a2e2350c848d24aa4c"
+    },
+    {
+      "entropy": [
+        9001,
+        4
+      ],
+      "fingerprint": "1d7a865a5f29dcf4a61bd42291533b42bed0a9785d1f8a361e25ed5b0ceff059"
+    },
+    {
+      "entropy": [
+        9001,
+        5
+      ],
+      "fingerprint": "9a9b68dc3d24f1a8537942581c2a6137f4a60186e211e4f47d121f9278c3ccff"
+    },
+    {
+      "entropy": [
+        9001,
+        6
+      ],
+      "fingerprint": "3d868d44f8fe6be25221664a56afa6aa76f103bf26c7a0244d20ec4ee5f5d11b"
+    },
+    {
+      "entropy": [
+        9001,
+        7
+      ],
+      "fingerprint": "e389d7ebb0e298b3673b98103c96d0c499f281c7f90ad73cd72de4f8cb13c4fe"
+    },
+    {
+      "entropy": [
+        9001,
+        8
+      ],
+      "fingerprint": "29bb2d2f851d911896a833075f81e2b323c0547816c321f10ee71df8dc932b33"
+    },
+    {
+      "entropy": [
+        9001,
+        9
+      ],
+      "fingerprint": "16d9bb38d993155b82073a4b7cb64449855ebef56107c2134e63f5f83a478bc5"
+    },
+    {
+      "entropy": [
+        9001,
+        10
+      ],
+      "fingerprint": "dcb31c06378e2131c7f94092404f2cf790407a61501d1b180e1fe1ad6520a71c"
+    },
+    {
+      "entropy": [
+        9001,
+        11
+      ],
+      "fingerprint": "2ec2f4bf94fff1a8417a01327055cbf78aea486d9292c29399e0dbc8bd974f20"
+    },
+    {
+      "entropy": [
+        9001,
+        12
+      ],
+      "fingerprint": "5b0f980a551c66f8fa4c7d5111143de42b0f0009833f2360cb650c703e1f10d7"
+    },
+    {
+      "entropy": [
+        9001,
+        13
+      ],
+      "fingerprint": "24963a69b89c5d22f9d76322b8999931901342653808993419fbcda0e660f091"
+    },
+    {
+      "entropy": [
+        9001,
+        14
+      ],
+      "fingerprint": "b139d0ac350bdcdb0ad9a51027aa303e6d8f9f0e145056b797f9dc6a59c2bfa4"
+    },
+    {
+      "entropy": [
+        9001,
+        15
+      ],
+      "fingerprint": "243cc83f9c161512624324061093afc9a363413675d2a164673a6750b037f48b"
+    },
+    {
+      "entropy": [
+        9001,
+        16
+      ],
+      "fingerprint": "44b5470e7594ff3fd4ea5b9ec64e4ce79852aec04492833675a4d2d05e7275b1"
+    },
+    {
+      "entropy": [
+        9001,
+        17
+      ],
+      "fingerprint": "238e02c32c6189547ed336aa7fbd6b43b4555f7a3b04b27476de4371ee95ec29"
+    },
+    {
+      "entropy": [
+        9001,
+        18
+      ],
+      "fingerprint": "0cb0273b73fb12bc58c07d50c3ffbee594173a828594eafdf92d73ab314110c4"
+    },
+    {
+      "entropy": [
+        9001,
+        19
+      ],
+      "fingerprint": "b5527ed510cb0fda35ce809caf52dbc41d29762b9c09ff23fd1e60518914a15a"
+    },
+    {
+      "entropy": [
+        9001,
+        20
+      ],
+      "fingerprint": "d3158d1bdbcd36aaf07710b16f881fc9ba0c879dadeb6980b961a65cbc574f47"
+    },
+    {
+      "entropy": [
+        9001,
+        21
+      ],
+      "fingerprint": "a5daa8111c2264af2d5ed53eeaf66446055710d448f5da2771b66602e1440a47"
+    },
+    {
+      "entropy": [
+        9001,
+        22
+      ],
+      "fingerprint": "fbd8bc02dc6f6b418947c4ed9ec3b5f3b143c310fe68e93bbea058e458fec997"
+    },
+    {
+      "entropy": [
+        9001,
+        23
+      ],
+      "fingerprint": "4f5e47eab7db6ae7d94d67274fdba4057d48644f5dea53ed5489f0761ed59076"
+    },
+    {
+      "entropy": [
+        9001,
+        24
+      ],
+      "fingerprint": "af964f2a33bf56a0d3e6cb4c0ec43d0adf2cdf4b17d1117dd03484155125ca65"
+    },
+    {
+      "entropy": [
+        9001,
+        25
+      ],
+      "fingerprint": "686199a049a15ac7aeda14aa298979e043039c94cb643319e1b8314926fd5b23"
+    },
+    {
+      "entropy": [
+        9001,
+        26
+      ],
+      "fingerprint": "d5f13f41ded20366c61e35ce356bf2d3e05bdd115aff070051fe3c99704e24f4"
+    },
+    {
+      "entropy": [
+        9001,
+        27
+      ],
+      "fingerprint": "a4ac667644d55e2cb639e85b0bc4a179b0a19e4262c2cd1cedf021f79b37317b"
+    },
+    {
+      "entropy": [
+        9001,
+        28
+      ],
+      "fingerprint": "4bea58dc8b52226596d910612a68071f10e795025b636528384dbf7d2233f8a5"
+    },
+    {
+      "entropy": [
+        9001,
+        29
+      ],
+      "fingerprint": "99c0fccd941287c28c74eb49c91b06517cec16e92a4374182b34b61f409b210d"
+    }
+  ]
+}

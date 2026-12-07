@@ -30,6 +30,9 @@ def one_hot(a, num_type):
 
 
 def jobs_in_matrix(job_batch, num_jobs):
+    if cfg.use_family_relations:
+        return np.array([[job.prc_time / cfg.d_max, job.due_date / cfg.d_max]
+                         for job in job_batch], dtype=np.float32).reshape(-1, 2)
     job_time = np.zeros(num_jobs * 2).reshape(num_jobs, 2)
     job_type = np.zeros(num_jobs * cfg.max_job_family).reshape(num_jobs, cfg.max_job_family)
 
@@ -47,8 +50,13 @@ class EnvPMSP(gym.Env):
         'video.frames_per_second': 2
     }
 
-    def __init__(self, init_jobs, new_jobs, machs):
-        self.sim_env = sim.Environment(trace=False)
+    def __init__(self, init_jobs, new_jobs, machs, setup_matrix=None):
+        self.sim_env = machs[0].env
+        if setup_matrix is None:
+            families = max([cfg.num_job_family] + [job.label for batch in [init_jobs] + new_jobs for job in batch])
+            setup_matrix = np.full((families, families), cfg.setup_time, dtype=np.float32)
+            np.fill_diagonal(setup_matrix, 0)
+        self.setup_matrix = np.array(setup_matrix, dtype=np.float32, copy=True)
         self.action_space = spaces.Discrete(300)
         self.observation_space = spaces.Box(low=-1.0, high=500.0, shape=(cfg.input_size,), dtype=np.float32)
 
@@ -86,14 +94,28 @@ class EnvPMSP(gym.Env):
         job_state = jobs_in_matrix(job_batch, num_jobs)
         self.job_state = np.vstack((self.job_state, job_state))
 
+    def _observation(self):
+        if not cfg.use_family_relations:
+            return self.state
+        return dict(state=self.state.copy(), setup_matrix=self.setup_matrix.copy(),
+                    family_ids=np.array([j.label for j in self.job_choose] +
+                                        [m.lst_job for m in self.machs], dtype=np.int64),
+                    current_family=int(self.machs[self.m].lst_job),
+                    job_count=len(self.job_choose))
+
     def step(self, action):
         assert self.action_space.contains(action), "%r (%s) invalid" % (action, type(action))
         reward = 0
         n = action
+        previous = self.machs[self.m].lst_job
+        setup_time = 0.0 if previous < 1 else float(self.setup_matrix[previous - 1, self.job_choose[n].label - 1])
+        # Let Salabim replay exactly the timing used to calculate rewards.
+        self.job_choose[n].scheduled_setup = setup_time
+        self.job_choose[n].scheduled_start = self._sim_origin + self.machs[self.m].acm_time
         self.job_choose[n].enter(self.machs[self.m].wait_line)
 
-        # if this job is the first job of this machine, an additional Setup_time is needed
-        if len(self.machs[self.m].wait_line) == 1:
+        # A machine without a previous family has no initial setup.
+        if previous < 1:
             if self.machs[self.m].mch_typ == 2:  # normal machine
                 self.machs[self.m].acm_time += self.job_choose[n].prc_time  # + setup_time
             if self.machs[self.m].mch_typ == 1:  # high-efficiency machine
@@ -110,9 +132,9 @@ class EnvPMSP(gym.Env):
 
         elif self.job_choose[n].label != self.machs[self.m].lst_job:
             if self.machs[self.m].mch_typ == 2:  # normal machine
-                self.machs[self.m].acm_time += (self.job_choose[n].prc_time + cfg.setup_time)
+                self.machs[self.m].acm_time += (self.job_choose[n].prc_time + setup_time)
             if self.machs[self.m].mch_typ == 1:  # high-efficiency machine
-                self.machs[self.m].acm_time += (self.job_choose[n].prc_time * cfg.high_spd_fkt + cfg.setup_time)
+                self.machs[self.m].acm_time += (self.job_choose[n].prc_time * cfg.high_spd_fkt + setup_time)
 
             self.num_setups += 1
 
@@ -128,9 +150,11 @@ class EnvPMSP(gym.Env):
         self.machs[self.m].lst_job = self.job_choose[n].label
         self.machs[self.m].num_jobs += 1
 
-        self.glb_state[self.m][-(cfg.max_job_family + cfg.num_machine_family):-cfg.num_machine_family] \
-            = one_hot(self.machs[self.m].lst_job, cfg.max_job_family)
-        self.glb_state[self.m][2 + cfg.max_job_family] = self.machs[self.m].acm_time / cfg.d_max
+        job_width = 2 if cfg.use_family_relations else 2 + cfg.max_job_family
+        if not cfg.use_family_relations:
+            self.glb_state[self.m][-(cfg.max_job_family + cfg.num_machine_family):-cfg.num_machine_family] \
+                = one_hot(self.machs[self.m].lst_job, cfg.max_job_family)
+        self.glb_state[self.m][job_width] = self.machs[self.m].acm_time / cfg.d_max
 
         """
         reward
@@ -146,11 +170,11 @@ class EnvPMSP(gym.Env):
             self.just_in_time_flg += 1
 
         """
-        delete the chosen job from the state 
+        delete the chosen job from the state
         """
         del self.job_choose[n]
         self.state = np.delete(self.state, n, 0)
-        self.job_state = self.state[:-cfg.num_all_machine, :(cfg.max_job_family + 2)]  # first 5 column
+        self.job_state = self.state[:-len(self.machs), :job_width]
         # self.job_state = np.delete(self.job_state, n, 0)
 
         """
@@ -160,17 +184,26 @@ class EnvPMSP(gym.Env):
             self.mach_time[i] = self.machs[i].acm_time
         self.m = int(np.argmin(self.mach_time))
 
-        self.glb_state[:, :2 + cfg.max_job_family] = 0
-        self.glb_state[self.m][:2 + cfg.max_job_family] = 1
+        self.glb_state[:, :job_width] = 0
+        self.glb_state[self.m][:job_width] = 1
         # indicate the working machine
         # self.glb_state[self.m][1] = 1
 
         """arrive of new jobs"""
-        if self.rls < cfg.num_batch and self.machs[self.m].acm_time >= cfg.arrive_time_lst[self.rls]:
+        while self.rls < len(self.new_jobs) and (not self.job_choose or
+                self.machs[self.m].acm_time >= cfg.arrive_time_lst[self.rls]):
+            if not self.job_choose:
+                for machine in self.machs:
+                    machine.acm_time = max(machine.acm_time, cfg.arrive_time_lst[self.rls])
             self._new_jobs_arrival(self.new_jobs[self.rls], len(self.new_jobs[self.rls]))
+        self.glb_state[:, job_width] = [machine.acm_time / cfg.d_max for machine in self.machs]
 
         """change of state"""
-        if self.machs[self.m].acm_time != 0:
+        if cfg.use_family_relations:
+            acm_time = np.array([[self.machs[self.m].acm_time / cfg.d_max]])
+            lst_job = np.zeros((1, 0))
+            mach_type = np.array([one_hot(self.machs[self.m].mch_typ, cfg.num_machine_family)])
+        elif self.machs[self.m].acm_time != 0:
             acm_time = np.array(self.machs[self.m].acm_time / cfg.d_max).reshape(1, 1)
             lst_job = np.array(one_hot(self.machs[self.m].lst_job, cfg.max_job_family)).reshape(1, cfg.max_job_family)
             mach_type = (np.array(one_hot(self.machs[self.m].mch_typ, cfg.num_machine_family))
@@ -207,11 +240,14 @@ class EnvPMSP(gym.Env):
 
             for mach in self.machs:
                 mach.lst_job = -1
+                if mach.ispassive() and len(mach.wait_line):
+                    mach.activate()
             self.sim_env.run()
 
-        return self.state, reward, done, {}
+        return self._observation(), reward, done, {}
 
     def reset(self):
+        self._sim_origin = self.sim_env.now()
         self.rls = 0
         self.counts = 0
         # job list to choose
@@ -237,7 +273,7 @@ class EnvPMSP(gym.Env):
         # then turn the job_type into one-hot encoding
         self.job_state = jobs_in_matrix(self.init_jobs, cfg.num_init_job)
 
-        """Then convert the machines' info into a matrix 
+        """Then convert the machines' info into a matrix
         All machines are idle at beginning, the 0th machine is selected to be the first machine to be scheduled"""
         self.m = 0
 
@@ -246,7 +282,8 @@ class EnvPMSP(gym.Env):
         acm_time = np.zeros(cfg.num_init_job).reshape(cfg.num_init_job, 1)
 
         # the next vector is for the last job of this machine
-        ltz_job = np.zeros(cfg.num_init_job * cfg.max_job_family).reshape(cfg.num_init_job, cfg.max_job_family)
+        family_width = 0 if cfg.use_family_relations else cfg.max_job_family
+        ltz_job = np.zeros((cfg.num_init_job, family_width))
 
         # then the vector of the type of the machine
         mach_type = np.zeros(cfg.num_init_job * cfg.num_machine_family).reshape(cfg.num_init_job,
@@ -275,12 +312,12 @@ class EnvPMSP(gym.Env):
         for i in range(len(self.glb_state)):
             # last 2 column is the type of machine
             self.glb_state[i][-cfg.num_machine_family:] = one_hot(self.machs[i].mch_typ, cfg.num_machine_family)
-        self.glb_state[self.m][:2 + cfg.max_job_family] = 1
+        self.glb_state[self.m][:2 if cfg.use_family_relations else 2 + cfg.max_job_family] = 1
         # self.glb_state[self.m][1] = 1
 
         self.state = np.vstack((self.state, self.glb_state))
 
-        return self.state
+        return self._observation()
 
 
 if __name__ == "__main__":
@@ -294,7 +331,7 @@ if __name__ == "__main__":
         action = min(range(len(env.job_choose)), key=lambda i: env.job_choose[i].due_date)
         observation_, reward, done, info = env.step(action)
         if env.counts == cfg.num_init_job / 2:
-            np.savetxt(matrix_file, observation_)
+            np.savetxt(matrix_file, observation_['state'] if isinstance(observation_, dict) else observation_)
         score += reward
         observation = observation_
     print(score)

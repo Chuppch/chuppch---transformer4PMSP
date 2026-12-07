@@ -3,7 +3,7 @@ import numpy as np
 
 import config as cfg
 from brain_Transformer import Agent
-from components import jobs, new_jobs, machs
+from components import generate_l2_setup_matrix, jobs, new_jobs, machs
 from env_PMSP import EnvPMSP
 
 from config import plot_learning_curve
@@ -14,11 +14,13 @@ import random
 import os
 import inspect
 
+
 np.random.seed(1337)
 random.seed(1337)
 sim.random.seed(1337)
 
-env = EnvPMSP(init_jobs=jobs, new_jobs=new_jobs, machs=machs)
+setup_matrix = generate_l2_setup_matrix(cfg.num_job_family, np.random.default_rng(1337))
+env = EnvPMSP(init_jobs=jobs, new_jobs=new_jobs, machs=machs, setup_matrix=setup_matrix)
 
 experiment_dir = experi_dir()
 figs_dir = os.path.join(experiment_dir, 'figs')
@@ -87,7 +89,7 @@ for i in range(cfg.num_episode):
         score += reward
         agent.remember(observation, action, prob, val, reward, done)
         if n_steps % cfg.batch_size == 0:
-            agent.learn()
+            agent.learn(bootstrap_value=0.0 if done else agent.estimate_value(observation_))
             learn_iters += 1
         observation = observation_
     score_history.append(score)
@@ -147,6 +149,6 @@ np.savetxt(os.path.join(datas_dir, 'tardiness.txt'), tardiness_list)
 np.savetxt(os.path.join(datas_dir, 'reward.txt'), score_history)
 
 print(late_list[:-10])
-print("average number of tardy jobs", late_list[-10].mean())
+print("average number of tardy jobs", late_list[-10:].mean())
 print(tardiness_list[:-10])
-print("average total tardiness", tardiness_list[:-10].mean())
+print("average total tardiness", tardiness_list[-10:].mean())
