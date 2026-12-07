@@ -39,3 +39,18 @@ MODEL_CONFIG = {
     "identity_dim": IDENTITY_DIM,
 }
 LEARNING_RATE = 1e-4
+
+
+TRAIN_CONFIG = {
+    "lr": LEARNING_RATE,
+    "gamma": 0.99,
+    "gae_lambda": 0.98,
+    "clip": 0.2,
+    "update_every": 64,
+    "epochs": 4,
+    "eval_every": 500,
+    "pilot_episodes": 24000,
+    "pilot_arms": ("A1", "A3"),
+    "pilot_seeds": (90001, 90002),
+    "formal_seeds": tuple(range(91001, 91009)),
+}

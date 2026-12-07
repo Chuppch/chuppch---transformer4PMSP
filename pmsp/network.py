@@ -1,13 +1,13 @@
 """Construct agents and run policy and value inference for the four experiment arms."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 import torch
 from torch import nn
 
 from . import config
-from ._attention import SelfAttention
+from ._attention import Linear, SelfAttention
 from .family_encoder import FamilyEncoder
 from .state import state_rows
 
@@ -36,7 +36,7 @@ class _DispatchNetwork(nn.Module):
         self.arm = arm
         self.attention = SelfAttention(input_width(arm), dim, heads).float()
         self.attention_2 = SelfAttention(dim, dim, heads).float()
-        self.fc_out = nn.Sequential(nn.Linear(dim, dim), nn.ReLU(), nn.Linear(dim, 1)).float()
+        self.fc_out = nn.Sequential(Linear(dim, dim), nn.ReLU(), Linear(dim, 1)).float()
         self.encoder = FamilyEncoder() if arm == "A3" else None
 
     def _represent_rows(self, inst, obs):
@@ -51,21 +51,21 @@ class _DispatchNetwork(nn.Module):
             families = torch.tensor(jobs + list(obs["last"]), dtype=torch.long, device=device)
             rows = torch.cat((rows, encoding[families].to(rows.dtype)), dim=1)
 
-        x, _ = self.attention(rows.unsqueeze(0))
+        x, _ = self.attention(rows)
         x, _ = self.attention_2(x)
-        return x.squeeze(0)
+        return x
 
 
 class _Actor(_DispatchNetwork):
     def forward(self, inst, obs):
         rows = self._represent_rows(inst, obs)
-        return self.fc_out(rows[:len(obs["jobs"])]).squeeze(-1)
+        return self.fc_out(rows).squeeze(-1)[:len(obs["jobs"])]
 
 
 class _Critic(_DispatchNetwork):
     def forward(self, inst, obs):
         rows = self._represent_rows(inst, obs)
-        return self.fc_out(rows.sum(dim=0)).squeeze(-1)
+        return self.fc_out(rows.sum(dim=0, keepdim=True)).reshape(())
 
 
 @dataclass
@@ -75,6 +75,7 @@ class Agent:
     critic: _Critic
     optimizer_actor: torch.optim.Adam
     optimizer_critic: torch.optim.Adam
+    meta: dict = field(default_factory=dict)
 
 
 def make_agent(arm, seed) -> Agent:

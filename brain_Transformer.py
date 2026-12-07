@@ -111,7 +111,10 @@ class SelfAttention(_SelfAttention):
                  use_family_bias=None):
         if use_family_bias is None:
             use_family_bias = config.use_family_relations
-        super().__init__(input_size, embed_size, num_heads, mask, use_family_bias)
+        super().__init__(input_size, embed_size, num_heads, mask, use_family_bias, linear=nn.Linear)
+
+    def _scale_scores(self, energy):
+        return energy * self.scale_fkt
 
 
 class ActorNetwork(nn.Module):

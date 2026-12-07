@@ -16,3 +16,9 @@ TrainingResult*/
 
 # Local validation instances
 Validation/pmsp_instances/
+
+# Personal notes
+/my_note.md
+
+# Generated acceptance and experiment results
+/results/
