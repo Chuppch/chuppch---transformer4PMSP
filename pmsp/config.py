@@ -1,4 +1,4 @@
-"""Fixed parameters for the stage 1 instance and environment protocol."""
+"""Fixed parameters for the Transformer-PMSP experiment."""
 
 INITIAL_JOBS = 80
 JOBS_PER_BATCH = 10
@@ -28,3 +28,14 @@ ANCHOR_SEED = 9001
 DEV_COUNT = 50
 TEST_COUNT = 30
 TEST_FAMILY_COUNTS = (8, 12, 16, 32)
+
+
+MODEL_CONFIG = {
+    "heads": 2,
+    "blocks": 2,
+    "dim": 128,
+    "encoder_dim": 64,
+    "encoder_layers": 2,
+    "identity_dim": IDENTITY_DIM,
+}
+LEARNING_RATE = 1e-4
